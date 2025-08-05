@@ -1,1 +1,68 @@
+@startuml
+title Лагерь
+left to right direction
+actor "Родитель" as R
+actor "Сотрудник летнего лагеря" as L
+actor "Сотрудник РУСЗН" as S
+actor "Базовый регистр" as B
+
+rectangle "Выдача и обработка заявки" {
+'Родитель
+  usecase "Подача заявки" as UC1
+  usecase "Отправка по e-mail" as UC2
+  usecase "Отправка подтверждающих документов" as UC3
+  usecase "Заключение договора" as UC4
+  usecase "Оплата договора" as UC5
+  
+'Сотрудник летнего лагеря  
+  usecase "Получение заявки" as UC6
+  usecase "Проверка документов" as UC7
+  usecase "Запрос подтверждения прав" as UC8
+  usecase "Отправка документов в РУСЗН" as UC9
+  usecase "Расчет стоимости путевки" as UC10
+  usecase "Информирование родителя" as UC11
+  usecase "Информирование по e-mail" as UC12
+  usecase "Информирование по телефону" as UC13
+  
+'Сотрудник РУСЗН 
+  usecase "Обработка заявки" as UC14
+  usecase "Подтверждение права" as UC15
+  usecase "Опровержение права" as UC16
+  usecase "Информирование лагеря" as UC17
+  usecase "Проверка льготного статуса" as UC18
+  
+ 'Базовый регистр 
+  usecase "Подтверждение льготного статуса" as UC19
+ 
+}
+R --> UC1
+R --> UC3
+R --> UC4
+
+L --> UC6
+L --> UC7
+L --> UC9
+L --> UC10
+L ---> UC11
+
+S --> UC14
+S --> UC17
+S --> UC18
+
+B --> UC19
+
+UC2 ..>UC1: extend
+UC7 ..>UC8: include
+
+UC15 ..>UC14: extend
+UC16 ..>UC14: extend
+UC17 ..>UC15: include
+UC17 ..>UC16: include
+
+UC12 ..>UC11: extend
+UC13 ..>UC11: extend
+
+UC4 ..>UC5: include
+
+@enduml
 
